@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kripto Portföy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">₿</span>
+            <span class="logo-text">KriptoAPI</span>
+        </div>
+        <nav>
+            <div class="nav-item active" data-page="market">
+                <span class="nav-icon">📈</span> Piyasa
+            </div>
+            <div class="nav-item" data-page="portfolio">
+                <span class="nav-icon">💼</span> Portföy
+            </div>
+            <div class="nav-item" data-page="coins">
+                <span class="nav-icon">🪙</span> Coinler
+            </div>
+            <div class="nav-item" data-page="users">
+                <span class="nav-icon">👤</span> Kullanıcılar
+            </div>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- MARKET PAGE -->
+        <div id="market" class="page active">
+            <div class="page-header">
+                <h1>Piyasa</h1>
+                <p>En büyük 50 kripto para</p>
+            </div>
+            <div class="table-wrapper">
+                <table id="market-table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Coin</th>
+                        <th>Fiyat</th>
+                        <th>24s Değişim</th>
+                        <th>Piyasa Değeri</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PORTFOLIO PAGE -->
+        <div id="portfolio" class="page">
+            <div class="page-header">
+                <h1>Portföy</h1>
+                <button class="btn-primary" onclick="openModal('portfolio-modal')">+ Ekle</button>
+            </div>
+            <div id="portfolio-container" class="card-grid"></div>
+        </div>
+
+        <!-- COINS PAGE -->
+        <div id="coins" class="page">
+            <div class="page-header">
+                <h1>Coinler</h1>
+                <button class="btn-primary" onclick="openModal('coin-modal')">+ Ekle</button>
+            </div>
+            <div id="coins-container" class="card-grid"></div>
+        </div>
+
+        <!-- USERS PAGE -->
+        <div id="users" class="page">
+            <div class="page-header">
+                <h1>Kullanıcılar</h1>
+                <button class="btn-primary" onclick="openModal('user-modal')">+ Ekle</button>
+            </div>
+            <div id="users-container" class="card-grid"></div>
+        </div>
+
+    </main>
+</div>
+
+<!-- COIN MODAL -->
+<div id="coin-modal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Coin Ekle</h2>
+            <button class="modal-close" onclick="closeModal('coin-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <input id="coin-symbol" type="text" placeholder="Sembol (BTC)" />
+            <input id="coin-name" type="text" placeholder="Ad (Bitcoin)" />
+            <input id="coin-gecko-id" type="text" placeholder="CoinGecko ID (bitcoin)" />
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('coin-modal')">İptal</button>
+            <button class="btn-primary" onclick="addCoin()">Ekle</button>
+        </div>
+    </div>
+</div>
+
+<!-- USER MODAL -->
+<div id="user-modal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Kullanıcı Ekle</h2>
+            <button class="modal-close" onclick="closeModal('user-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <input id="user-name" type="text" placeholder="Ad" />
+            <input id="user-email" type="email" placeholder="Email" />
+            <input id="user-password" type="password" placeholder="Şifre" />
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('user-modal')">İptal</button>
+            <button class="btn-primary" onclick="addUser()">Ekle</button>
+        </div>
+    </div>
+</div>
+
+<!-- PORTFOLIO MODAL -->
+<div id="portfolio-modal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Portföy Ekle</h2>
+            <button class="modal-close" onclick="closeModal('portfolio-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <input id="portfolio-user-id" type="number" placeholder="Kullanıcı ID" />
+            <input id="portfolio-coin-id" type="number" placeholder="Coin ID" />
+            <input id="portfolio-amount" type="number" step="any" placeholder="Miktar" />
+            <input id="portfolio-avg-price" type="number" step="any" placeholder="Ortalama Alış Fiyatı ($)" />
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('portfolio-modal')">İptal</button>
+            <button class="btn-primary" onclick="addPortfolio()">Ekle</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
